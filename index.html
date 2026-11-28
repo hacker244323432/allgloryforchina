@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pyongyang News Network</title>
+<title>SNABBT WIFI</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -21,44 +21,48 @@ body {
 }
 
 .panel {
-  width: min(440px, 92vw);
+  width: min(420px, 92vw);
   background: #111b2b;
-  padding: 28px;
+  padding: 32px 26px;
   border: 1px solid #34445b;
-  border-radius: 16px;
+  border-radius: 18px;
   text-align: center;
   box-shadow: 0 15px 50px #0008;
 }
 
 h1 {
-  color: #ff4545;
-  font-size: 24px;
+  font-size: 30px;
+  margin-bottom: 8px;
 }
 
 .subtitle {
   color: #aab8ca;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
+}
+
+.wifi-icon {
+  font-size: 65px;
+  margin-bottom: 12px;
 }
 
 button {
   width: 100%;
-  padding: 15px;
-  margin-top: 12px;
+  padding: 17px;
   border: 0;
-  border-radius: 8px;
-  background: #d92736;
+  border-radius: 10px;
+  background: #2778d4;
   color: white;
+  font-size: 16px;
   font-weight: bold;
-  font-size: 14px;
   cursor: pointer;
 }
 
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+button:hover {
+  background: #398ce9;
 }
 
-.stop {
+button.stop {
+  margin-top: 12px;
   background: #34445b;
 }
 
@@ -68,11 +72,6 @@ button:disabled {
   min-height: 20px;
 }
 
-small {
-  color: #8190a5;
-  display: block;
-  margin-top: 18px;
-}
 </style>
 </head>
 
@@ -80,62 +79,54 @@ small {
 
 <div class="panel">
 
-  <h1>🇰🇵 PYONGYANG NEWS</h1>
+  <div class="wifi-icon">📶</div>
+
+  <h1>SNABBT WIFI</h1>
 
   <p class="subtitle">
-    International State Broadcast
-  </p>
-
-  <p id="status">
-    SYSTEM READY
+    Wireless Network Center
   </p>
 
   <button id="activate">
-    🇰🇵 ACTIVATE PYONGYANG ALERTS
+    CONNECT TO WIFI
   </button>
 
   <button class="stop" id="stop">
-    STOP NOTIFICATIONS
+    DISCONNECT
   </button>
 
-  <small>
-    FICTIONAL PARODY · DEMO ONLY
-  </small>
+  <p id="status">Ready to connect</p>
+
+  <small>Fictional Wi-Fi parody</small>
 
 </div>
 
 <script>
 
 const messages = [
-  ["SUPREME LEADER NEWS",
-   "A historic achievement has reportedly been announced."],
+  ["WIFI NETWORK UPDATE",
+   "Your fictional Wi-Fi connection is ready."],
 
-  ["NATIONAL BROADCAST",
-   "Citizens are invited to today's fictional national announcement."],
+  ["NETWORK ANNOUNCEMENT",
+   "A new wireless broadcast is available."],
 
-  ["STATE MEDIA",
-   "A remarkable new five-year plan has been revealed."],
+  ["SIGNAL UPDATE",
+   "The imaginary signal strength has increased."],
 
-  ["MILITARY BULLETIN",
-   "A fictional military parade has been scheduled."],
+  ["ROUTER STATUS",
+   "Your fictional router has issued an update."],
 
-  ["PYONGYANG RADIO",
-   "You are now receiving the official demo broadcast."],
+  ["NETWORK BULLETIN",
+   "A new wireless announcement is available."],
 
-  ["SPECIAL BULLETIN",
-   "The Ministry of Extremely Important News has issued an update."],
+  ["CONNECTION REPORT",
+   "Your fictional network report is ready."],
 
-  ["NATIONAL UPDATE",
-   "Today's fictional optimism level has reached 100%."],
+  ["WIFI SECURITY",
+   "A fictional network inspection has been completed."],
 
-  ["BREAKING NEWS",
-   "A new imaginary national record has been announced."],
-
-  ["OFFICIAL ANNOUNCEMENT",
-   "The national news department has released another update."],
-
-  ["SATELLITE REPORT",
-   "A fictional satellite observation is ready."]
+  ["WIRELESS UPDATE",
+   "The network department has released a new bulletin."]
 ];
 
 let timer = null;
@@ -144,13 +135,11 @@ let running = false;
 
 const status = document.getElementById("status");
 const activate = document.getElementById("activate");
-const stopButton = document.getElementById("stop");
 
 activate.addEventListener("click", async () => {
 
   if (!("Notification" in window)) {
-    status.textContent =
-      "Your browser does not support notifications.";
+    status.textContent = "Notifications are not supported.";
     return;
   }
 
@@ -161,32 +150,27 @@ activate.addEventListener("click", async () => {
       await Notification.requestPermission();
 
     if (permission === "granted") {
-      startDemo();
+      startNotifications();
     } else {
-      status.textContent =
-        "Notification permission was not granted.";
+      status.textContent = "Notification permission denied.";
       activate.disabled = false;
     }
 
   } catch (error) {
-    status.textContent =
-      "Could not request notification permission.";
+    status.textContent = "Could not enable notifications.";
     activate.disabled = false;
   }
 
 });
 
-function startDemo() {
+function startNotifications() {
 
-  stopDemo();
+  stopNotifications();
 
   running = true;
   count = 0;
 
-  status.textContent =
-    "🇰🇵 PYONGYANG BROADCAST ACTIVATED";
-
-  activate.disabled = true;
+  status.textContent = "Connected";
 
   sendOne();
 
@@ -195,14 +179,14 @@ function startDemo() {
     if (!running) return;
 
     if (count >= 20) {
-      stopDemo();
-      status.textContent = "DEMO COMPLETE — 20/20";
+      stopNotifications();
+      status.textContent = "Connection finished";
       return;
     }
 
     sendOne();
 
-  }, 2000);
+  }, 2500);
 
 }
 
@@ -210,50 +194,46 @@ function sendOne() {
 
   if (!running || count >= 20) return;
 
+  if (Notification.permission !== "granted") {
+    stopNotifications();
+    status.textContent = "Notifications not allowed.";
+    return;
+  }
+
   const item =
     messages[Math.floor(Math.random() * messages.length)];
 
-  const notification = new Notification(
-    "🇰🇵 " + item[0],
-    {
-      body:
-        item[1] +
-        "\n\nFICTIONAL PARODY · DEMO ONLY",
+  try {
+    new Notification("📶 SNABBT WIFI", {
+      body: item[0] + "\n" + item[1] +
+        "\n\nFictional Wi-Fi parody",
+      tag: "snabbt-wifi-" + count
+    });
 
-      tag: "pyongyang-demo-" + count
-    }
-  );
+    count++;
 
-  count++;
-
-  status.textContent =
-    "DEMO RUNNING — " + count + "/20";
-
-  notification.onclick = () => {
-    window.focus();
-    notification.close();
-  };
+  } catch (error) {
+    status.textContent = "Notification error.";
+    stopNotifications();
+  }
 
 }
 
-function stopDemo() {
+function stopNotifications() {
 
   running = false;
 
-  if (timer) {
-    clearInterval(timer);
-    timer = null;
-  }
+  if (timer) clearInterval(timer);
 
-  if (activate) activate.disabled = false;
+  timer = null;
+  activate.disabled = false;
 
 }
 
-stopButton.addEventListener("click", () => {
+document.getElementById("stop").addEventListener("click", () => {
 
-  stopDemo();
-
-  status.textContent = "DEMO STOPPED";
+  stopNotifications();
+  status.textContent = "Disconnected";
 
 });
 
