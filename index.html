@@ -111,7 +111,6 @@ header p {margin:5px 0 0;}
   to {transform:translateX(-100%);}
 }
 
-/* BRED MITTKOLUMN */
 .platform {
   display:grid;
   grid-template-columns:minmax(150px,0.8fr) minmax(0,3fr) minmax(150px,0.8fr);
@@ -189,7 +188,6 @@ button {
   border:1px solid white;
 }
 
-/* BILANNONSER */
 .ad-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -264,7 +262,6 @@ button {
   z-index:1;
 }
 
-/* DIGITAL REKLAM */
 .digital {
   margin-top:15px;
   padding:18px;
@@ -310,7 +307,6 @@ button {
 .bottom-ad:nth-child(3) {background:#9d008c;}
 .bottom-ad:nth-child(4) {background:#008a40;}
 
-/* MINDRE SKÄRMAR */
 @media(max-width:900px) {
   .platform {
     grid-template-columns:1fr;
@@ -371,7 +367,6 @@ button {
 
   <div class="platform">
 
-    <!-- 左侧广告 -->
     <aside class="wall">
       <div class="poster red">
         <h2>超级手机</h2>
@@ -411,7 +406,6 @@ button {
       </div>
     </aside>
 
-    <!-- 中间内容 -->
     <main class="center">
 
       <section class="wifi">
@@ -425,7 +419,6 @@ button {
         <p id="message">请点击连接按钮</p>
       </section>
 
-      <!-- 图片广告 -->
       <section class="ad-grid">
 
         <article class="photo-ad">
@@ -444,9 +437,11 @@ button {
           <div class="photo-buy">马上抢购！</div>
         </article>
 
+        <!-- 修复后的第三张广告 -->
         <article class="photo-ad">
           <div class="sticker">复古热卖</div>
-          <img src="https://stereo2go.com/forums/attachments/sony-wm-2-jpg.19640/" alt="索尼随身听复古广告">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sony_Walkman.jpg"
+               alt="索尼随身听复古广告">
           <div class="photo-caption"><strong>索尼随身听</strong><span>经典音乐 · 随时享受</span></div>
           <div class="photo-price">限时优惠 ¥89</div>
           <div class="photo-buy">立即购买！</div>
@@ -504,7 +499,6 @@ button {
 
     </main>
 
-    <!-- 右侧广告 -->
     <aside class="wall">
       <div class="poster gold">
         <h2>超级电脑</h2>
@@ -640,3 +634,4 @@ stop.addEventListener("click", stopNotifications);
 
 </body>
 </html>
+
