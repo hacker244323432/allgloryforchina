@@ -181,12 +181,6 @@ button {
   font-size:22px;
   box-shadow:0 5px #8c2500;
 }
-#stop {
-  background:#333;
-  color:white;
-  padding:12px 20px;
-  border:1px solid white;
-}
 
 .ad-grid {
   display:grid;
@@ -346,10 +340,10 @@ button {
 <body>
 <div class="flag"></div>
 
-<!-- 背景音乐：点击 WIFI CONNECT 后启动 -->
+<!-- 背景音乐 -->
 <iframe
   id="musicFrame"
-  src=""
+  src="about:blank"
   allow="autoplay; encrypted-media"
   style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;"
 ></iframe>
@@ -422,8 +416,6 @@ button {
         <p>📶 WIFI</p>
         <p id="status">● 等待连接</p>
         <button id="activate">WIFI CONNECT</button>
-        <br><br>
-        <button id="stop">停止通知</button>
         <p id="message">请点击连接按钮</p>
       </section>
 
@@ -567,88 +559,24 @@ button {
 </div>
 
 <script>
-let timer = null;
-let count = 0;
-
-const notifications = [
-  "网络连接成功！欢迎使用！",
-  "特别优惠已经准备好了！",
-  "无线网络状态正常！",
-  "今日购物优惠开始了！",
-  "感谢使用我们的网络！"
-];
-
 const activate = document.getElementById("activate");
-const stop = document.getElementById("stop");
 const musicFrame = document.getElementById("musicFrame");
+const statusText = document.getElementById("status");
 const message = document.getElementById("message");
 
-// 点击按钮时尝试启动音乐
-function startMusic() {
-  if (musicFrame.dataset.started === "true") return;
+let musicStarted = false;
 
-  musicFrame.src =
-    "https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&mute=0&loop=1&playlist=OjNpRbNdR7E";
+activate.addEventListener("click", () => {
+  if (!musicStarted) {
+    musicFrame.src =
+      "https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&mute=0&loop=1&playlist=OjNpRbNdR7E";
 
-  musicFrame.dataset.started = "true";
-}
-
-activate.addEventListener("click", async () => {
-  // 音乐在用户点击时启动，独立于通知权限
-  startMusic();
-
-  if (!("Notification" in window)) {
-    message.textContent = "浏览器不支持通知";
-    return;
+    musicStarted = true;
   }
 
-  let permission = Notification.permission;
-
-  if (permission === "default") {
-    permission = await Notification.requestPermission();
-  }
-
-  if (permission !== "granted") {
-    message.textContent = "请允许通知";
-    return;
-  }
-
-  document.getElementById("status").textContent = "● 已连接";
-  message.textContent = "连接成功！";
-
-  startNotifications();
+  statusText.textContent = "● 已连接";
+  message.textContent = "欢迎使用无线网络！音乐正在启动...";
 });
-
-function startNotifications() {
-  stopNotifications();
-  count = 0;
-  sendOne();
-
-  timer = setInterval(() => {
-    sendOne();
-    if (count >= notifications.length) stopNotifications();
-  }, 5000);
-}
-
-function sendOne() {
-  if (count >= notifications.length) return;
-
-  new Notification("WIFI CONNECT", {
-    body: notifications[count],
-    tag: "wifi-message-" + count
-  });
-
-  count++;
-}
-
-function stopNotifications() {
-  if (timer) {
-    clearInterval(timer);
-    timer = null;
-  }
-}
-
-stop.addEventListener("click", stopNotifications);
 </script>
 
 </body>
