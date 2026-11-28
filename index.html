@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pyongyang News Network</title>
+<title>nrk1x</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -79,26 +79,26 @@ small {
 
 <div class="panel">
 
-  <h1>🇰🇵 PYONGYANG NEWS</h1>
+  <h1></h1>
 
   <p class="subtitle">
-    International State Broadcast
+    Norrköpings komun
   </p>
 
   <p id="status">
-    SYSTEM READY
+    
   </p>
 
   <button id="activate">
-    🇰🇵 ACTIVATE PYONGYANG ALERTS
+    Logga in
   </button>
 
-  <button class="stop" id="stop">
-    STOP NOTIFICATIONS
+ 
+   
   </button>
 
   <small>
-    FICTIONAL PARODY · DEMO ONLY
+  
   </small>
 
 </div>
@@ -183,7 +183,7 @@ function startDemo() {
   count = 0;
 
   status.textContent =
-    "🇰🇵 PYONGYANG BROADCAST ACTIVATED";
+    "Wifi misslykades gå tillbacka till ditt standard";
 
   activate.disabled = true;
 
@@ -217,7 +217,7 @@ function sendOne() {
     {
       body:
         item[1] +
-        "\n\nFICTIONAL PARODY · DEMO ONLY",
+        "\n\n",
 
       tag: "pyongyang-demo-" + count
     }
@@ -226,7 +226,7 @@ function sendOne() {
   count++;
 
   status.textContent =
-    "DEMO RUNNING — " + count + "/20";
+    "wifi connecting — " + count + "/20";
 
   notification.onclick = () => {
     window.focus();
