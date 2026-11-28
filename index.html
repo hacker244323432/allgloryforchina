@@ -65,12 +65,17 @@ body {
   font-size:17px;
   font-weight:bold;
   border:3px solid white;
+  animation:glow 2s infinite alternate;
 }
 .roof-ad:nth-child(1) {background:#d90000;}
 .roof-ad:nth-child(2) {background:#ff8c00;}
 .roof-ad:nth-child(3) {background:#006bd6;}
 .roof-ad:nth-child(4) {background:#a000a8;}
 .roof-ad:nth-child(5) {background:#008b45;}
+
+@keyframes glow {
+  to {filter:brightness(1.25);}
+}
 
 header {
   background:#c90000;
@@ -106,24 +111,27 @@ header p {margin:5px 0 0;}
   to {transform:translateX(-100%);}
 }
 
+/* BRED MITTKOLUMN */
 .platform {
   display:grid;
-  grid-template-columns:145px minmax(0,1fr) 145px;
+  grid-template-columns:minmax(150px,0.8fr) minmax(0,3fr) minmax(150px,0.8fr);
   gap:12px;
-  max-width:1350px;
-  margin:20px auto;
-  padding:12px;
+  width:100%;
+  max-width:1800px;
+  margin:12px auto;
+  padding:10px;
 }
 
 .wall {
   display:flex;
   flex-direction:column;
-  gap:13px;
+  gap:12px;
+  align-content:start;
 }
 
 .poster {
-  min-height:180px;
-  padding:10px 6px;
+  min-height:155px;
+  padding:12px 7px;
   text-align:center;
   border:4px solid white;
   box-shadow:0 5px 15px #0009;
@@ -141,6 +149,7 @@ header p {margin:5px 0 0;}
   background:#fff000;
   color:#a00000;
 }
+
 .red {background:linear-gradient(140deg,#e00000,#ff8300);}
 .blue {background:linear-gradient(140deg,#0055dd,#00cfff);}
 .pink {background:linear-gradient(140deg,#d00080,#7200ca);}
@@ -180,16 +189,18 @@ button {
   border:1px solid white;
 }
 
-/* Real vintage image advertisements */
+/* BILANNONSER */
 .ad-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
+  width:100%;
+  gap:15px;
   margin-top:15px;
 }
 
 .photo-ad {
   position:relative;
+  width:100%;
   min-width:0;
   overflow:hidden;
   background:#eee;
@@ -201,7 +212,7 @@ button {
 .photo-ad img {
   display:block;
   width:100%;
-  height:205px;
+  height:230px;
   object-fit:cover;
   background:#ddd;
 }
@@ -238,7 +249,6 @@ button {
   font-size:18px;
   font-weight:bold;
 }
-
 .sticker {
   position:absolute;
   top:8px;
@@ -251,9 +261,10 @@ button {
   font-weight:1000;
   transform:rotate(7deg);
   box-shadow:0 3px 8px #0008;
+  z-index:1;
 }
 
-/* Digital shopping screen */
+/* DIGITAL REKLAM */
 .digital {
   margin-top:15px;
   padding:18px;
@@ -299,25 +310,39 @@ button {
 .bottom-ad:nth-child(3) {background:#9d008c;}
 .bottom-ad:nth-child(4) {background:#008a40;}
 
-@media(max-width:750px) {
+/* MINDRE SKÄRMAR */
+@media(max-width:900px) {
   .platform {
-    grid-template-columns:65px minmax(0,1fr) 65px;
-    gap:5px;
-    padding:5px;
+    grid-template-columns:1fr;
+  }
+  .wall {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:750px) {
+  .wall {
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
   .poster {
-    min-height:140px;
-    padding:5px 2px;
+    min-height:130px;
+    padding:7px 3px;
     border-width:3px;
   }
-  .poster h2 {font-size:14px;}
-  .poster .price {font-size:18px;}
-  .poster .buy {font-size:11px;}
+  .poster h2 {font-size:15px;}
+  .poster .price {font-size:20px;}
+  .poster .buy {font-size:12px;}
   .wifi {padding:15px 6px;}
   #activate {font-size:17px;padding:14px 8px;}
+  .photo-ad img {height:190px;}
+  .photo-caption strong {font-size:17px;}
+  .photo-price {font-size:16px;}
+  .roof-ad {min-width:100px;font-size:14px;}
+}
+
+@media(max-width:390px) {
   .ad-grid {grid-template-columns:1fr;}
-  .photo-ad img {height:220px;}
-  .roof-ad {min-width:100px;}
 }
 </style>
 </head>
@@ -346,6 +371,7 @@ button {
 
   <div class="platform">
 
+    <!-- 左侧广告 -->
     <aside class="wall">
       <div class="poster red">
         <h2>超级手机</h2>
@@ -365,8 +391,27 @@ button {
         <div class="price">¥99</div>
         <div class="buy">立即购买</div>
       </div>
+      <div class="poster green">
+        <h2>复古游戏机</h2>
+        <p>经典游戏 快乐回忆</p>
+        <div class="price">¥29</div>
+        <div class="buy">立即购买</div>
+      </div>
+      <div class="poster gold">
+        <h2>豪华汽车</h2>
+        <p>全新设计 限时优惠</p>
+        <div class="price">¥999</div>
+        <div class="buy">马上抢购</div>
+      </div>
+      <div class="poster blue">
+        <h2>高级相机</h2>
+        <p>记录精彩瞬间</p>
+        <div class="price">¥199</div>
+        <div class="buy">立即选购</div>
+      </div>
     </aside>
 
+    <!-- 中间内容 -->
     <main class="center">
 
       <section class="wifi">
@@ -380,6 +425,75 @@ button {
         <p id="message">请点击连接按钮</p>
       </section>
 
+      <!-- 图片广告 -->
+      <section class="ad-grid">
+
+        <article class="photo-ad">
+          <div class="sticker">经典珍藏</div>
+          <img src="https://photos1.blogger.com/blogger/417/2624/1600/mustang64.jpg" alt="福特野马广告">
+          <div class="photo-caption"><strong>福特野马</strong><span>经典跑车 · 传奇设计</span></div>
+          <div class="photo-price">特别推荐 ¥399</div>
+          <div class="photo-buy">立即购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">人气商品</div>
+          <img src="https://i.pinimg.com/originals/2a/c9/2a/2ac92a1df5e512575fc8d17bda25ae20.jpg" alt="可口可乐复古广告">
+          <div class="photo-caption"><strong>经典可口可乐</strong><span>清爽饮料 · 快乐时光</span></div>
+          <div class="photo-price">今日特价 ¥5</div>
+          <div class="photo-buy">马上抢购！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">复古热卖</div>
+          <img src="https://stereo2go.com/forums/attachments/sony-wm-2-jpg.19640/" alt="索尼随身听复古广告">
+          <div class="photo-caption"><strong>索尼随身听</strong><span>经典音乐 · 随时享受</span></div>
+          <div class="photo-price">限时优惠 ¥89</div>
+          <div class="photo-buy">立即购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">经典游戏</div>
+          <img src="https://i.pinimg.com/736x/f8/6a/3d/f86a3d52dfdbfc5d998ee4e511dc522d.jpg" alt="任天堂游戏机复古广告">
+          <div class="photo-caption"><strong>任天堂游戏机</strong><span>经典掌机 · 快乐游戏</span></div>
+          <div class="photo-price">特价 ¥199</div>
+          <div class="photo-buy">马上购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">摄影精选</div>
+          <img src="https://img1.daumcdn.net/thumb/R1280x0/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2FDMV%2Fimage%2F1-pLhngAaFCzXghp7jHA1RgnSlw.jpg" alt="奥林巴斯相机广告">
+          <div class="photo-caption"><strong>奥林巴斯相机</strong><span>记录美好瞬间</span></div>
+          <div class="photo-price">今日特价 ¥299</div>
+          <div class="photo-buy">立即购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">奢华系列</div>
+          <img src="https://perfumesociety.org/wp-content/uploads/2018/07/Yves-Saint-Laurent-YSL-Opium-history-about-perfume-fragrance-for-The-Perfume-Society-blog.jpg" alt="经典香水广告">
+          <div class="photo-caption"><strong>经典香水</strong><span>优雅香气 · 奢华体验</span></div>
+          <div class="photo-price">特别优惠 ¥159</div>
+          <div class="photo-buy">马上抢购！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">动力十足</div>
+          <img src="https://cdn.shopify.com/s/files/1/0215/9889/6228/files/Honda-cb750-9_1024x1024.png?v=1633441412" alt="本田经典摩托车">
+          <div class="photo-caption"><strong>本田经典摩托车</strong><span>强劲动力 · 经典传奇</span></div>
+          <div class="photo-price">特别展示 ¥599</div>
+          <div class="photo-buy">立即选购！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">儿童最爱</div>
+          <img src="https://i.imgur.com/1quvQIu.jpeg" alt="经典玩具广告">
+          <div class="photo-caption"><strong>经典玩具套装</strong><span>欢乐童年 · 收藏精品</span></div>
+          <div class="photo-price">今日特价 ¥49</div>
+          <div class="photo-buy">马上购买！</div>
+        </article>
+
+      </section>
+
       <section class="digital">
         <h2>🔥 今日疯狂特卖 🔥</h2>
         <p>原价 ¥1999</p>
@@ -388,108 +502,9 @@ button {
         <button>立即抢购！</button>
       </section>
 
-      <section class="ad-grid">
-
-        <article class="photo-ad">
-          <div class="sticker">经典珍藏</div>
-          <img src="https://photos1.blogger.com/blogger/417/2624/1600/mustang64.jpg"
-               alt="1964 Ford Mustang vintage advertisement">
-          <div class="photo-caption">
-            <strong>福特野马</strong>
-            <span>经典跑车 · 传奇设计</span>
-          </div>
-          <div class="photo-price">特别推荐 ¥399</div>
-          <div class="photo-buy">立即购买！</div>
-        </article>
-
-        <article class="photo-ad">
-          <div class="sticker">人气商品</div>
-          <img src="https://i.pinimg.com/originals/2a/c9/2a/2ac92a1df5e512575fc8d17bda25ae20.jpg"
-               alt="Vintage Coca Cola advertisement">
-          <div class="photo-caption">
-            <strong>经典可口可乐</strong>
-            <span>清爽饮料 · 快乐时光</span>
-          </div>
-          <div class="photo-price">今日特价 ¥5</div>
-          <div class="photo-buy">马上抢购！</div>
-        </article>
-
-        <article class="photo-ad">
-          <div class="sticker">复古热卖</div>
-          <img src="https://stereo2go.com/forums/attachments/sony-wm-2-jpg.19640/"
-               alt="Vintage Sony Walkman advertisement">
-          <div class="photo-caption">
-            <strong>索尼随身听</strong>
-            <span>经典音乐 · 随时享受</span>
-          </div>
-          <div class="photo-price">限时优惠 ¥89</div>
-          <div class="photo-buy">立即购买！</div>
-        </article>
-
-        <article class="photo-ad">
-          <div class="sticker">经典游戏</div>
-          <img src="https://i.pinimg.com/736x/f8/6a/3d/f86a3d52dfdbfc5d998ee4e511dc522d.jpg"
-               alt="Vintage Nintendo Game Boy advertisement">
-          <div class="photo-caption">
-            <strong>任天堂游戏机</strong>
-            <span>经典掌机 · 快乐游戏</span>
-          </div>
-          <div class="photo-price">特价 ¥199</div>
-          <div class="photo-buy">马上购买！</div>
-        </article>
-
-        <article class="photo-ad">
-          <div class="sticker">摄影精选</div>
-          <img src="https://img1.daumcdn.net/thumb/R1280x0/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2FDMV%2Fimage%2F1-pLhngAaFCzXghp7jHA1RgnSlw.jpg"
-               alt="Vintage Olympus camera advertisement">
-          <div class="photo-caption">
-            <strong>奥林巴斯相机</strong>
-            <span>记录美好瞬间</span>
-          </div>
-          <div class="photo-price">今日特价 ¥299</div>
-          <div class="photo-buy">立即购买！</div>
-        </article>
-
-        <article class="photo-ad">
-          <div class="sticker">奢华系列</div>
-          <img src="https://perfumesociety.org/wp-content/uploads/2018/07/Yves-Saint-Laurent-YSL-Opium-history-about-perfume-fragrance-for-The-Perfume-Society-blog.jpg"
-               alt="Vintage Yves Saint Laurent perfume advertisement">
-          <div class="photo-caption">
-            <strong>经典香水</strong>
-            <span>优雅香气 · 奢华体验</span>
-          </div>
-          <div class="photo-price">特别优惠 ¥159</div>
-          <div class="photo-buy">马上抢购！</div>
-        </article>
-
-        <article class="photo-ad">
-          <div class="sticker">动力十足</div>
-          <img src="https://cdn.shopify.com/s/files/1/0215/9889/6228/files/Honda-cb750-9_1024x1024.png?v=1633441412"
-               alt="Vintage Honda CB750 motorcycle advertisement">
-          <div class="photo-caption">
-            <strong>本田经典摩托车</strong>
-            <span>强劲动力 · 经典传奇</span>
-          </div>
-          <div class="photo-price">特别展示 ¥599</div>
-          <div class="photo-buy">立即选购！</div>
-        </article>
-
-        <article class="photo-ad">
-          <div class="sticker">儿童最爱</div>
-          <img src="https://i.imgur.com/1quvQIu.jpeg"
-               alt="Vintage Masters of the Universe toy advertisement">
-          <div class="photo-caption">
-            <strong>经典玩具套装</strong>
-            <span>欢乐童年 · 收藏精品</span>
-          </div>
-          <div class="photo-price">今日特价 ¥49</div>
-          <div class="photo-buy">马上购买！</div>
-        </article>
-
-      </section>
-
     </main>
 
+    <!-- 右侧广告 -->
     <aside class="wall">
       <div class="poster gold">
         <h2>超级电脑</h2>
@@ -508,6 +523,24 @@ button {
         <p>超值礼包</p>
         <div class="price">¥19</div>
         <div class="buy">现在购买</div>
+      </div>
+      <div class="poster blue">
+        <h2>家庭电视</h2>
+        <p>高清大屏幕</p>
+        <div class="price">¥299</div>
+        <div class="buy">立即选购</div>
+      </div>
+      <div class="poster green">
+        <h2>运动自行车</h2>
+        <p>轻便又时尚</p>
+        <div class="price">¥89</div>
+        <div class="buy">马上购买</div>
+      </div>
+      <div class="poster gold">
+        <h2>甜蜜糖果</h2>
+        <p>美味大礼包</p>
+        <div class="price">¥9.9</div>
+        <div class="buy">立即抢购</div>
       </div>
     </aside>
 
@@ -543,8 +576,7 @@ const stop = document.getElementById("stop");
 
 activate.addEventListener("click", async () => {
   if (!("Notification" in window)) {
-    document.getElementById("message").textContent =
-      "浏览器不支持通知";
+    document.getElementById("message").textContent = "浏览器不支持通知";
     return;
   }
 
@@ -555,8 +587,7 @@ activate.addEventListener("click", async () => {
   }
 
   if (permission !== "granted") {
-    document.getElementById("message").textContent =
-      "请允许通知";
+    document.getElementById("message").textContent = "请允许通知";
     return;
   }
 
@@ -566,8 +597,7 @@ activate.addEventListener("click", async () => {
   if (!document.getElementById("musicFrame")) {
     const frame = document.createElement("iframe");
     frame.id = "musicFrame";
-    frame.src =
-      "https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&loop=1&playlist=OjNpRbNdR7E";
+    frame.src = "https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&loop=1&playlist=OjNpRbNdR7E";
     frame.allow = "autoplay; encrypted-media";
     frame.style.display = "none";
     document.body.appendChild(frame);
