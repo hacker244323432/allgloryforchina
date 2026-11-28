@@ -1,242 +1,611 @@
 
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SNABBT WIFI</title>
+<title>WIFI CONNECT</title>
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: #080d16;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: grid;
-  place-items: center;
+  margin:0;
+  background:#171717;
+  color:white;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
 }
 
-.panel {
-  width: min(420px, 92vw);
-  background: #111b2b;
-  padding: 32px 26px;
-  border: 1px solid #34445b;
-  border-radius: 18px;
-  text-align: center;
-  box-shadow: 0 15px 50px #0008;
+.flag {
+  position:fixed;
+  inset:0;
+  z-index:-5;
+  background:#de2910;
+  overflow:hidden;
+}
+.flag:before {
+  content:"★";
+  position:absolute;
+  top:5%;
+  left:8%;
+  font-size:130px;
+  color:#ffde00;
+  animation:wave 4s infinite ease-in-out;
+}
+.flag:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#0005,transparent,#0005);
+}
+@keyframes wave {
+  0%,100% { transform:skewY(0); }
+  50% { transform:skewY(5deg); }
 }
 
-h1 {
-  font-size: 30px;
-  margin-bottom: 8px;
+.station {
+  min-height:100vh;
+  background:linear-gradient(90deg,#151b22dd,#10182088,#151b22dd);
 }
 
-.subtitle {
-  color: #aab8ca;
-  margin-bottom: 30px;
+.roof {
+  display:flex;
+  gap:8px;
+  overflow:hidden;
+  padding:10px;
+  background:#171717;
+  border-bottom:7px solid #777;
+}
+.roof-ad {
+  flex:1;
+  min-width:125px;
+  padding:12px 5px;
+  text-align:center;
+  font-size:17px;
+  font-weight:bold;
+  border:3px solid white;
+}
+.roof-ad:nth-child(1) {background:#d90000;}
+.roof-ad:nth-child(2) {background:#ff8c00;}
+.roof-ad:nth-child(3) {background:#006bd6;}
+.roof-ad:nth-child(4) {background:#a000a8;}
+.roof-ad:nth-child(5) {background:#008b45;}
+
+header {
+  background:#c90000;
+  border-top:5px solid #ffdf00;
+  border-bottom:5px solid #ffdf00;
+  padding:15px;
+  text-align:center;
+}
+header h1 {
+  margin:0;
+  color:#ffdf00;
+  font-size:34px;
+  letter-spacing:5px;
+  text-shadow:3px 3px #780000;
+}
+header p {margin:5px 0 0;}
+
+.ticker {
+  overflow:hidden;
+  background:#ffdf00;
+  color:#b00000;
+  padding:11px 0;
+  white-space:nowrap;
+  font-size:21px;
+  font-weight:1000;
+}
+.ticker span {
+  display:inline-block;
+  padding-left:100%;
+  animation:scroll 19s linear infinite;
+}
+@keyframes scroll {
+  to {transform:translateX(-100%);}
 }
 
-.wifi-icon {
-  font-size: 65px;
-  margin-bottom: 12px;
+.platform {
+  display:grid;
+  grid-template-columns:145px minmax(0,1fr) 145px;
+  gap:12px;
+  max-width:1350px;
+  margin:20px auto;
+  padding:12px;
 }
+
+.wall {
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.poster {
+  min-height:180px;
+  padding:10px 6px;
+  text-align:center;
+  border:4px solid white;
+  box-shadow:0 5px 15px #0009;
+  font-weight:bold;
+}
+.poster h2 {font-size:21px;margin:5px 0;}
+.poster .price {
+  color:#fff000;
+  font-size:27px;
+  text-shadow:2px 2px #800;
+}
+.poster .buy {
+  margin-top:9px;
+  padding:8px 3px;
+  background:#fff000;
+  color:#a00000;
+}
+.red {background:linear-gradient(140deg,#e00000,#ff8300);}
+.blue {background:linear-gradient(140deg,#0055dd,#00cfff);}
+.pink {background:linear-gradient(140deg,#d00080,#7200ca);}
+.green {background:linear-gradient(140deg,#008c42,#b5d900);}
+.gold {background:linear-gradient(140deg,#ff9200,#ffe000);}
+
+.center {min-width:0;}
+
+.wifi {
+  padding:25px 12px;
+  text-align:center;
+  background:#101820e8;
+  border:4px solid white;
+  box-shadow:0 7px 25px #000a;
+}
+.wifi h2 {color:#ffdf00;}
+#status {color:#ffdf00;font-weight:bold;}
 
 button {
-  width: 100%;
-  padding: 17px;
-  border: 0;
-  border-radius: 10px;
-  background: #2778d4;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+  cursor:pointer;
+  border:0;
+  border-radius:5px;
+  font-weight:bold;
+}
+#activate {
+  background:linear-gradient(#fff000,#ff9800);
+  color:#a00000;
+  border:3px solid white;
+  padding:17px 25px;
+  font-size:22px;
+  box-shadow:0 5px #8c2500;
+}
+#stop {
+  background:#333;
+  color:white;
+  padding:12px 20px;
+  border:1px solid white;
 }
 
-button:hover {
-  background: #398ce9;
+/* Real vintage image advertisements */
+.ad-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:15px;
 }
 
-button.stop {
-  margin-top: 12px;
-  background: #34445b;
+.photo-ad {
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  background:#eee;
+  border:6px solid white;
+  box-shadow:0 6px 18px #000a;
+  color:#850000;
 }
 
-#status {
-  color: #aab8ca;
-  margin-top: 20px;
-  min-height: 20px;
+.photo-ad img {
+  display:block;
+  width:100%;
+  height:205px;
+  object-fit:cover;
+  background:#ddd;
 }
 
+.photo-caption {
+  padding:10px 7px;
+  background:#c90000;
+  color:#ffec00;
+  text-align:center;
+  font-weight:1000;
+}
+.photo-caption strong {
+  display:block;
+  font-size:22px;
+}
+.photo-caption span {
+  display:block;
+  margin-top:5px;
+  font-size:14px;
+}
+.photo-price {
+  background:#ffdf00;
+  color:#a00000;
+  padding:8px;
+  text-align:center;
+  font-size:21px;
+  font-weight:1000;
+}
+.photo-buy {
+  background:#ed0000;
+  color:white;
+  text-align:center;
+  padding:8px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.sticker {
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:#ffed00;
+  color:#d00000;
+  border:3px solid white;
+  padding:7px;
+  font-size:17px;
+  font-weight:1000;
+  transform:rotate(7deg);
+  box-shadow:0 3px 8px #0008;
+}
+
+/* Digital shopping screen */
+.digital {
+  margin-top:15px;
+  padding:18px;
+  text-align:center;
+  background:linear-gradient(90deg,#e00000,#ff8c00,#e00000);
+  border:5px solid white;
+  animation:flash 1.5s infinite alternate;
+}
+.digital h2 {margin:0 0 8px;font-size:27px;}
+.digital .bigprice {
+  color:#fff000;
+  font-size:38px;
+  font-weight:1000;
+}
+.digital button {
+  background:#fff000;
+  color:#a00000;
+  padding:10px 20px;
+  font-size:18px;
+}
+@keyframes flash {
+  to {filter:brightness(1.3);}
+}
+
+.bottom-ads {
+  display:flex;
+  gap:12px;
+  padding:12px;
+  overflow:hidden;
+  background:#171717;
+}
+.bottom-ad {
+  flex:1;
+  min-width:175px;
+  padding:18px;
+  border:3px solid white;
+  text-align:center;
+  font-weight:bold;
+  font-size:18px;
+}
+.bottom-ad:nth-child(1) {background:#e00000;}
+.bottom-ad:nth-child(2) {background:#005fd1;}
+.bottom-ad:nth-child(3) {background:#9d008c;}
+.bottom-ad:nth-child(4) {background:#008a40;}
+
+@media(max-width:750px) {
+  .platform {
+    grid-template-columns:65px minmax(0,1fr) 65px;
+    gap:5px;
+    padding:5px;
+  }
+  .poster {
+    min-height:140px;
+    padding:5px 2px;
+    border-width:3px;
+  }
+  .poster h2 {font-size:14px;}
+  .poster .price {font-size:18px;}
+  .poster .buy {font-size:11px;}
+  .wifi {padding:15px 6px;}
+  #activate {font-size:17px;padding:14px 8px;}
+  .ad-grid {grid-template-columns:1fr;}
+  .photo-ad img {height:220px;}
+  .roof-ad {min-width:100px;}
+}
 </style>
 </head>
 
 <body>
+<div class="flag"></div>
 
-<div class="panel">
+<div class="station">
 
-  <div class="wifi-icon">📶</div>
+  <div class="roof">
+    <div class="roof-ad">特大优惠<br>立即购买！</div>
+    <div class="roof-ad">经典汽车<br>今日特价！</div>
+    <div class="roof-ad">超级手机<br>马上抢购！</div>
+    <div class="roof-ad">购物狂欢<br>限时折扣！</div>
+    <div class="roof-ad">全场促销<br>欢迎选购！</div>
+  </div>
 
-  <h1>SNABBT WIFI</h1>
+  <header>
+    <h1>WIFI CONNECT</h1>
+    <p>高速无线网络中心</p>
+  </header>
 
-  <p class="subtitle">
-    Wireless Network Center
-  </p>
+  <div class="ticker">
+    <span>🔥 全场大促销！！！ 今日最低价！！！ 限时优惠！！！ 立即购买！！！ 🔥</span>
+  </div>
 
-  <button id="activate">
-    CONNECT TO WIFI
-  </button>
+  <div class="platform">
 
-  <button class="stop" id="stop">
-    DISCONNECT
-  </button>
+    <aside class="wall">
+      <div class="poster red">
+        <h2>超级手机</h2>
+        <p>全新智能手机</p>
+        <div class="price">¥399</div>
+        <div class="buy">立即购买</div>
+      </div>
+      <div class="poster blue">
+        <h2>无线耳机</h2>
+        <p>超清音质</p>
+        <div class="price">¥49</div>
+        <div class="buy">马上抢购</div>
+      </div>
+      <div class="poster pink">
+        <h2>黄金首饰</h2>
+        <p>闪亮设计</p>
+        <div class="price">¥99</div>
+        <div class="buy">立即购买</div>
+      </div>
+    </aside>
 
-  <p id="status">Ready to connect</p>
+    <main class="center">
 
-  <small>Fictional Wi-Fi parody</small>
+      <section class="wifi">
+        <h2>欢迎使用无线网络</h2>
+        <p>请选择网络并连接</p>
+        <p>📶 WIFI</p>
+        <p id="status">● 等待连接</p>
+        <button id="activate">WIFI CONNECT</button>
+        <br><br>
+        <button id="stop">停止通知</button>
+        <p id="message">请点击连接按钮</p>
+      </section>
+
+      <section class="digital">
+        <h2>🔥 今日疯狂特卖 🔥</h2>
+        <p>原价 ¥1999</p>
+        <div class="bigprice">¥99</div>
+        <p>限时优惠！数量有限！</p>
+        <button>立即抢购！</button>
+      </section>
+
+      <section class="ad-grid">
+
+        <article class="photo-ad">
+          <div class="sticker">经典珍藏</div>
+          <img src="https://photos1.blogger.com/blogger/417/2624/1600/mustang64.jpg"
+               alt="1964 Ford Mustang vintage advertisement">
+          <div class="photo-caption">
+            <strong>福特野马</strong>
+            <span>经典跑车 · 传奇设计</span>
+          </div>
+          <div class="photo-price">特别推荐 ¥399</div>
+          <div class="photo-buy">立即购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">人气商品</div>
+          <img src="https://i.pinimg.com/originals/2a/c9/2a/2ac92a1df5e512575fc8d17bda25ae20.jpg"
+               alt="Vintage Coca Cola advertisement">
+          <div class="photo-caption">
+            <strong>经典可口可乐</strong>
+            <span>清爽饮料 · 快乐时光</span>
+          </div>
+          <div class="photo-price">今日特价 ¥5</div>
+          <div class="photo-buy">马上抢购！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">复古热卖</div>
+          <img src="https://stereo2go.com/forums/attachments/sony-wm-2-jpg.19640/"
+               alt="Vintage Sony Walkman advertisement">
+          <div class="photo-caption">
+            <strong>索尼随身听</strong>
+            <span>经典音乐 · 随时享受</span>
+          </div>
+          <div class="photo-price">限时优惠 ¥89</div>
+          <div class="photo-buy">立即购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">经典游戏</div>
+          <img src="https://i.pinimg.com/736x/f8/6a/3d/f86a3d52dfdbfc5d998ee4e511dc522d.jpg"
+               alt="Vintage Nintendo Game Boy advertisement">
+          <div class="photo-caption">
+            <strong>任天堂游戏机</strong>
+            <span>经典掌机 · 快乐游戏</span>
+          </div>
+          <div class="photo-price">特价 ¥199</div>
+          <div class="photo-buy">马上购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">摄影精选</div>
+          <img src="https://img1.daumcdn.net/thumb/R1280x0/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2FDMV%2Fimage%2F1-pLhngAaFCzXghp7jHA1RgnSlw.jpg"
+               alt="Vintage Olympus camera advertisement">
+          <div class="photo-caption">
+            <strong>奥林巴斯相机</strong>
+            <span>记录美好瞬间</span>
+          </div>
+          <div class="photo-price">今日特价 ¥299</div>
+          <div class="photo-buy">立即购买！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">奢华系列</div>
+          <img src="https://perfumesociety.org/wp-content/uploads/2018/07/Yves-Saint-Laurent-YSL-Opium-history-about-perfume-fragrance-for-The-Perfume-Society-blog.jpg"
+               alt="Vintage Yves Saint Laurent perfume advertisement">
+          <div class="photo-caption">
+            <strong>经典香水</strong>
+            <span>优雅香气 · 奢华体验</span>
+          </div>
+          <div class="photo-price">特别优惠 ¥159</div>
+          <div class="photo-buy">马上抢购！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">动力十足</div>
+          <img src="https://cdn.shopify.com/s/files/1/0215/9889/6228/files/Honda-cb750-9_1024x1024.png?v=1633441412"
+               alt="Vintage Honda CB750 motorcycle advertisement">
+          <div class="photo-caption">
+            <strong>本田经典摩托车</strong>
+            <span>强劲动力 · 经典传奇</span>
+          </div>
+          <div class="photo-price">特别展示 ¥599</div>
+          <div class="photo-buy">立即选购！</div>
+        </article>
+
+        <article class="photo-ad">
+          <div class="sticker">儿童最爱</div>
+          <img src="https://i.imgur.com/1quvQIu.jpeg"
+               alt="Vintage Masters of the Universe toy advertisement">
+          <div class="photo-caption">
+            <strong>经典玩具套装</strong>
+            <span>欢乐童年 · 收藏精品</span>
+          </div>
+          <div class="photo-price">今日特价 ¥49</div>
+          <div class="photo-buy">马上购买！</div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <aside class="wall">
+      <div class="poster gold">
+        <h2>超级电脑</h2>
+        <p>高速性能</p>
+        <div class="price">¥599</div>
+        <div class="buy">立即购买</div>
+      </div>
+      <div class="poster pink">
+        <h2>时尚手表</h2>
+        <p>全新设计</p>
+        <div class="price">¥39</div>
+        <div class="buy">马上抢购</div>
+      </div>
+      <div class="poster red">
+        <h2>美味食品</h2>
+        <p>超值礼包</p>
+        <div class="price">¥19</div>
+        <div class="buy">现在购买</div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="ticker">
+    <span>🎁 买一送十！！！ 特别优惠！！！ 今日限时抢购！！！ 欢迎选购！！！ 🎁</span>
+  </div>
+
+  <div class="bottom-ads">
+    <div class="bottom-ad">新款手机<br>特价促销 ¥299</div>
+    <div class="bottom-ad">超级优惠<br>立即购买 ¥19</div>
+    <div class="bottom-ad">今日特卖<br>马上抢购 ¥49</div>
+    <div class="bottom-ad">限时折扣<br>只需 ¥9.9</div>
+  </div>
 
 </div>
 
 <script>
-
-const messages = [
-  ["WIFI NETWORK UPDATE",
-   "Your fictional Wi-Fi connection is ready."],
-
-  ["NETWORK ANNOUNCEMENT",
-   "A new wireless broadcast is available."],
-
-  ["SIGNAL UPDATE",
-   "The imaginary signal strength has increased."],
-
-  ["ROUTER STATUS",
-   "Your fictional router has issued an update."],
-
-  ["NETWORK BULLETIN",
-   "A new wireless announcement is available."],
-
-  ["CONNECTION REPORT",
-   "Your fictional network report is ready."],
-
-  ["WIFI SECURITY",
-   "A fictional network inspection has been completed."],
-
-  ["WIRELESS UPDATE",
-   "The network department has released a new bulletin."]
-];
-
 let timer = null;
 let count = 0;
-let running = false;
 
-const status = document.getElementById("status");
+const notifications = [
+  "网络连接成功！欢迎使用！",
+  "特别优惠已经准备好了！",
+  "无线网络状态正常！",
+  "今日购物优惠开始了！",
+  "感谢使用我们的网络！"
+];
+
 const activate = document.getElementById("activate");
+const stop = document.getElementById("stop");
 
 activate.addEventListener("click", async () => {
-
   if (!("Notification" in window)) {
-    status.textContent = "Notifications are not supported.";
+    document.getElementById("message").textContent =
+      "浏览器不支持通知";
     return;
   }
 
-  activate.disabled = true;
+  let permission = Notification.permission;
 
-  try {
-    const permission =
-      await Notification.requestPermission();
-
-    if (permission === "granted") {
-      startNotifications();
-    } else {
-      status.textContent = "Notification permission denied.";
-      activate.disabled = false;
-    }
-
-  } catch (error) {
-    status.textContent = "Could not enable notifications.";
-    activate.disabled = false;
+  if (permission === "default") {
+    permission = await Notification.requestPermission();
   }
 
+  if (permission !== "granted") {
+    document.getElementById("message").textContent =
+      "请允许通知";
+    return;
+  }
+
+  document.getElementById("status").textContent = "● 已连接";
+  document.getElementById("message").textContent = "连接成功！";
+
+  if (!document.getElementById("musicFrame")) {
+    const frame = document.createElement("iframe");
+    frame.id = "musicFrame";
+    frame.src =
+      "https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&loop=1&playlist=OjNpRbNdR7E";
+    frame.allow = "autoplay; encrypted-media";
+    frame.style.display = "none";
+    document.body.appendChild(frame);
+  }
+
+  startNotifications();
 });
 
 function startNotifications() {
-
   stopNotifications();
-
-  running = true;
   count = 0;
-
-  status.textContent = "Connected";
-
   sendOne();
 
   timer = setInterval(() => {
-
-    if (!running) return;
-
-    if (count >= 20) {
-      stopNotifications();
-      status.textContent = "Connection finished";
-      return;
-    }
-
     sendOne();
-
-  }, 2500);
-
+    if (count >= notifications.length) stopNotifications();
+  }, 5000);
 }
 
 function sendOne() {
+  if (count >= notifications.length) return;
 
-  if (!running || count >= 20) return;
+  new Notification("WIFI CONNECT", {
+    body: notifications[count],
+    tag: "wifi-message-" + count
+  });
 
-  if (Notification.permission !== "granted") {
-    stopNotifications();
-    status.textContent = "Notifications not allowed.";
-    return;
-  }
-
-  const item =
-    messages[Math.floor(Math.random() * messages.length)];
-
-  try {
-    new Notification("📶 SNABBT WIFI", {
-      body: item[0] + "\n" + item[1] +
-        "\n\nFictional Wi-Fi parody",
-      tag: "snabbt-wifi-" + count
-    });
-
-    count++;
-
-  } catch (error) {
-    status.textContent = "Notification error.";
-    stopNotifications();
-  }
-
+  count++;
 }
 
 function stopNotifications() {
-
-  running = false;
-
-  if (timer) clearInterval(timer);
-
-  timer = null;
-  activate.disabled = false;
-
+  if (timer) {
+    clearInterval(timer);
+    timer = null;
+  }
 }
 
-document.getElementById("stop").addEventListener("click", () => {
-
-  stopNotifications();
-  status.textContent = "Disconnected";
-
-});
-
+stop.addEventListener("click", stopNotifications);
 </script>
 
 </body>
