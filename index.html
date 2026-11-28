@@ -346,6 +346,14 @@ button {
 <body>
 <div class="flag"></div>
 
+<!-- 自动播放背景音乐 -->
+<iframe
+  id="musicFrame"
+  src="https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&mute=0&loop=1&playlist=OjNpRbNdR7E"
+  allow="autoplay; encrypted-media"
+  style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;"
+></iframe>
+
 <div class="station">
 
   <div class="roof">
@@ -437,13 +445,19 @@ button {
           <div class="photo-buy">马上抢购！</div>
         </article>
 
-        <!-- 修复后的第三张广告 -->
+        <!-- 第三张广告：复古电视 -->
         <article class="photo-ad">
           <div class="sticker">复古热卖</div>
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sony_Walkman.jpg"
-               alt="索尼随身听复古广告">
-          <div class="photo-caption"><strong>索尼随身听</strong><span>经典音乐 · 随时享受</span></div>
-          <div class="photo-price">限时优惠 ¥89</div>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Old_television_set_at_the_Finnish_Architecture_Museum.jpg"
+            alt="复古电视机"
+            onerror="this.src='https://axis-mundi-berlin.de/media/image/16/68/50/ttv10-A.jpg'"
+          >
+          <div class="photo-caption">
+            <strong>经典复古电视</strong>
+            <span>怀旧设计 · 高清画质</span>
+          </div>
+          <div class="photo-price">限时优惠 ¥129</div>
           <div class="photo-buy">立即购买！</div>
         </article>
 
@@ -588,15 +602,6 @@ activate.addEventListener("click", async () => {
   document.getElementById("status").textContent = "● 已连接";
   document.getElementById("message").textContent = "连接成功！";
 
-  if (!document.getElementById("musicFrame")) {
-    const frame = document.createElement("iframe");
-    frame.id = "musicFrame";
-    frame.src = "https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&loop=1&playlist=OjNpRbNdR7E";
-    frame.allow = "autoplay; encrypted-media";
-    frame.style.display = "none";
-    document.body.appendChild(frame);
-  }
-
   startNotifications();
 });
 
@@ -634,3 +639,4 @@ stop.addEventListener("click", stopNotifications);
 
 </body>
 </html>
+
