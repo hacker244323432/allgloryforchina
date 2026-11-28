@@ -346,10 +346,10 @@ button {
 <body>
 <div class="flag"></div>
 
-<!-- 自动播放背景音乐 -->
+<!-- 背景音乐：点击 WIFI CONNECT 后启动 -->
 <iframe
   id="musicFrame"
-  src="https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&mute=0&loop=1&playlist=OjNpRbNdR7E"
+  src=""
   allow="autoplay; encrypted-media"
   style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;"
 ></iframe>
@@ -445,7 +445,6 @@ button {
           <div class="photo-buy">马上抢购！</div>
         </article>
 
-        <!-- 第三张广告：复古电视 -->
         <article class="photo-ad">
           <div class="sticker">复古热卖</div>
           <img
@@ -581,10 +580,25 @@ const notifications = [
 
 const activate = document.getElementById("activate");
 const stop = document.getElementById("stop");
+const musicFrame = document.getElementById("musicFrame");
+const message = document.getElementById("message");
+
+// 点击按钮时尝试启动音乐
+function startMusic() {
+  if (musicFrame.dataset.started === "true") return;
+
+  musicFrame.src =
+    "https://www.youtube-nocookie.com/embed/OjNpRbNdR7E?autoplay=1&mute=0&loop=1&playlist=OjNpRbNdR7E";
+
+  musicFrame.dataset.started = "true";
+}
 
 activate.addEventListener("click", async () => {
+  // 音乐在用户点击时启动，独立于通知权限
+  startMusic();
+
   if (!("Notification" in window)) {
-    document.getElementById("message").textContent = "浏览器不支持通知";
+    message.textContent = "浏览器不支持通知";
     return;
   }
 
@@ -595,12 +609,12 @@ activate.addEventListener("click", async () => {
   }
 
   if (permission !== "granted") {
-    document.getElementById("message").textContent = "请允许通知";
+    message.textContent = "请允许通知";
     return;
   }
 
   document.getElementById("status").textContent = "● 已连接";
-  document.getElementById("message").textContent = "连接成功！";
+  message.textContent = "连接成功！";
 
   startNotifications();
 });
@@ -639,4 +653,3 @@ stop.addEventListener("click", stopNotifications);
 
 </body>
 </html>
-
